@@ -21,7 +21,7 @@ This document provides step-by-step instructions for performing volumetric analy
 
 ### Step 1: Acquire Imaging Data from Client
 
-**What this means:** Receive the MRI and PET scan files from the client (law firms or legal institutions)
+Receive the MRI and PET scan files from the client (law firms or legal institutions)
 
 **Actions:**
 
@@ -39,7 +39,7 @@ This document provides step-by-step instructions for performing volumetric analy
 
 ### Step 2: Store Raw Data in Penn Box
 
-**What this means:** Save the original imaging files in a secure cloud storage location as your permanent backup
+Save the original imaging files in a secure cloud storage location as your permanent backup
 
 **Actions:**
 
@@ -61,7 +61,7 @@ This document provides step-by-step instructions for performing volumetric analy
 
 ### Step 3: Quality Check with Horos App
 
-**What this means:** Visually inspect the imaging data to ensure T1 images are present and data quality is acceptable
+Visually inspect the imaging data to ensure T1 images are present and data quality is acceptable
 
 **Actions:**
 
@@ -96,7 +96,7 @@ This document provides step-by-step instructions for performing volumetric analy
 
 ### Step 4: Log into BBL Server
 
-**What this means:** Connect to the Brain Behavior Laboratory computing server where analysis will be performed
+Connect to the Brain Behavior Laboratory computing server where analysis will be performed
 
 **Actions:**
 
@@ -114,7 +114,7 @@ This document provides step-by-step instructions for performing volumetric analy
 
 ### Step 4: Navigate to Project Directory
 
-**What this means:** Move to the specific folder on the server where medical imaging projects are stored
+Move to the specific folder on the server where medical imaging projects are stored
 
 **Actions:**
 
@@ -128,7 +128,7 @@ This document provides step-by-step instructions for performing volumetric analy
 
 ### Step 5: Create Subject Folder
 
-**What this means:** Make a new folder for this specific subject's analysis data
+Make a new folder for this specific subject's analysis data
 
 **Actions:**
 
@@ -148,7 +148,7 @@ This document provides step-by-step instructions for performing volumetric analy
 
 ### Step 6: Create Data Organization Folders
 
-**What this means:** Navigate into the subject folder and set up the folder structure for organizing data
+Navigate into the subject folder and set up the folder structure for organizing data
 
 **Actions:**
 
@@ -174,7 +174,7 @@ This document provides step-by-step instructions for performing volumetric analy
 
 ### Step 7: Transfer DICOM Files to Server
 
-**What this means:** Copy the imaging files from your local computer (or Penn Box) to the server's raw_data folder
+Copy the imaging files from your local computer (or Penn Box) to the server's raw_data folder
 
 **Actions:** 1. Open a **NEW** terminal window on your local computer (keep the server connection open in the other window) - **Mac/Linux:** Open another "Terminal" window - **Windows:** Open another "Command Prompt" or "PowerShell" window
 
@@ -208,7 +208,7 @@ ls raw_data/
 
 ### Step 8: Run Quality Assurance Script
 
-**What this means:** Execute an automated script that converts DICOM files to NIfTI format and generates quality assessment reports
+Execute an automated script that converts DICOM files to NIfTI format and generates quality assessment reports
 
 **Actions:**
 
@@ -370,7 +370,7 @@ ls raw_data/
 
 ### Step 9: Verify T1 Image Parameters
 
-**What this means:** Check that the T1 images meet quality standards for volumetric analysis
+Check that the T1 images meet quality standards for volumetric analysis
 
 **Actions:**
 
@@ -423,7 +423,7 @@ Incomplete brain coverage (check dimensions) - Missing critical parameters (TI, 
 
 ### Step 10: Run FreeSurfer Volumetric Extraction
 
-**What this means:** Use FreeSurfer software to automatically segment brain structures and calculate volumes
+Use FreeSurfer software to automatically segment brain structures and calculate volumes
 
 **Actions:**
 
@@ -533,7 +533,7 @@ Volumetric data in standard FreeSurfer directory structure
 
 ### Step 11: Convert FreeSurfer Statistics to CSV
 
-**What this means:** Extract volumetric measurements from FreeSurfer output files and convert them to CSV format for easy analysis
+Extract volumetric measurements from FreeSurfer output files and convert them to CSV format for easy analysis
 
 **Actions:**
 
@@ -675,7 +675,7 @@ Saves all measurements as CSV files for easy viewing in Excel or analysis softwa
 
 ### Step 12: Verify CSV Output Files
 
-**What this means:** Check that the volumetric data was successfully extracted and review measurements for accuracy
+Check that the volumetric data was successfully extracted and review measurements for accuracy
 
 **Actions:**
 
@@ -745,7 +745,7 @@ Saves all measurements as CSV files for easy viewing in Excel or analysis softwa
 
 ### Step 13: Download Volume CSVs to Desktop
 
-**What this means:** Transfer the volumetric measurement files from the server to your local computer for analysis
+Transfer the volumetric measurement files from the server to your local computer for analysis
 
 **Actions:**
 
@@ -804,7 +804,7 @@ Generate reports or visualizations as needed
 
 ### Step 14: Analyze Volumetric Data in R
 
-**What this means:** Compare the subject's brain volumes to normative data and generate a visualization
+Compare the subject's brain volumes to normative data and generate a visualization
 
 **Actions:**
 
