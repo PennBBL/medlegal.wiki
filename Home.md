@@ -1014,10 +1014,12 @@ Generate reports or visualizations as needed
     )
 
     # Add abbreviated labels to data frame 
+
     ClientData_final2 <- ClientData_final %>% 
-      left_join(abbv_map, by = c("Region" = "RoiOrder")) %>% 
-      rename(Region_short = abbs2) %>%
-      mutate(Region_short = factor(Region_short))
+    left_join(abbv_map, by = c("Region" = "RoiOrder")) %>% 
+    rename(Region_short = abbs2) %>%  # Rename the abbreviation column
+    mutate(Region_short = factor(Region_short, levels = abbv_map$abbs2)) 
+
 
     # Make plot
     ClientData_final2 %>% 
