@@ -950,20 +950,21 @@ Compare the subject's brain volumes to normative data and generate a visualizati
 
     # Merge norm data with the client's data; calculate Z-scores for client data
     ClientData_final <- ClientData_lobes %>% 
-  relocate(age) %>% 
-  relocate(sex) %>% 
-  mutate(agegroup = case_when(age < 99 & age > 30 ~ "over 30",TRUE ~ "Not over 30")) %>% # may need to change if you want to compare to a different reference group
-  relocate(agegroup,.after = age) %>% 
-  pivot_longer(
+    relocate(age) %>% 
+    relocate(sex) %>% 
+    mutate(agegroup = case_when(age < 99 & age > 30 ~ "over 30",TRUE ~ "Not over 30")) %>% # may need to change if you want to compare to a       different reference group
+    relocate(agegroup,.after = age) %>% 
+    pivot_longer(
     cols = lh_bankssts_volume:Corpus_Callosum_mean, 
     names_to = "Region", 
     values_to = "Volume"
-  ) %>%
-  left_join(Norm_Data_Final, by = c("sex","agegroup","Region")) %>%
-  mutate(Volume_z = (Volume - avg)/sd) %>% 
-  filter(!(Region %in% c("Left.WM.hypointensities","Right.WM.hypointensities","Left.non.WM.hypointensities","Right.non.WM.hypointensities","Right.vessel","Left.vessel","lhSurfaceHoles","rhSurfaceHoles","CortexVol","CerebralWhiteMatterVol"))) %>% # remove unwanted regions 
-  mutate(Hemisphere = case_when(str_detect(Region,pattern = "^rh")|str_detect(Region,pattern = "^Right")|str_detect(Region,pattern = "_right_") ~ "Right",TRUE ~ "Left/Global")) %>% # add column for hemisphere
-  mutate(Region = str_replace_all(Region,pattern = "^rh_|^lh_|^Right-|^Right.|^Left-|^Left.|^rh|^lh|_mean$|_right|_left",replacement = ""))  # Remove hemisphere information in region since we now have a separate column for hemisphere designation
+    ) %>%
+    left_join(Norm_Data_Final, by = c("sex","agegroup","Region")) %>%
+    mutate(Volume_z = (Volume - avg)/sd) %>% 
+    filter(!(Region %in% c("Left.WM.hypointensities","Right.WM.hypointensities","Left.non.WM.hypointensities","Right.non.WM.hypointensities","Right.vessel","Left.vessel","lhSurfaceHoles","rhSurfaceHoles","CortexVol","CerebralWhiteMatterVol"))) %>% # remove unwanted regions 
+    mutate(Hemisphere = case_when(str_detect(Region,pattern = "^rh")|str_detect(Region,pattern = "^Right")|str_detect(Region,pattern = "_right_") ~ "Right",TRUE ~ "Left/Global")) %>% # add column for hemisphere
+  mutate(Region = str_replace_all(Region,pattern = "^rh_|^lh_|^Right-|^Right.|^Left-|^Left.|^rh|^lh|_mean$|_right|_left",replacement = ""))  
+    #Remove hemisphere information in region since we now have a separate column for hemisphere designation
 
 
 
