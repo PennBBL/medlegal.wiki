@@ -1033,25 +1033,25 @@ Compare the subject's brain volumes to normative data and generate a visualizati
 
      # Create descriptive names for each abbreviation
        descriptions <- c(
-  "Cortex Volume","Cerebral White Matter Volume","Estimated Total IntraCranial Volume",
-  "Frontal Lobe","Temporal Lobe","Parietal Lobe","Occipital Lobe","Limbic Area",
-  "Basal Ganglia","Cingulate","Corpus Callosum","Frontal Pole","Superiorfrontal",
-  "Rostralmiddlefrontal","Caudalmiddlefrontal","Lateralorbitofrontal","Medialorbitofrontal",
-  "Paracentral","Parsopercularis","Parsorbitalis","Parstriangularis","Precentral",
-  "Temporal Pole","Superiortemporal","Middletemporal","Inferiortemporal","Bankssts",
-  "Entorhinal","Fusiform","Transversetemporal","Superiorparietal","Inferiorparietal",
-  "Precuneus","Supramarginal","Postcentral","Cuneus","Lateraloccipital","Lingual",
-  "Pericalcarine","Amygdala","Hippocampus","Parahippocampal","Insula","Accumbens Area",
-  "Caudate","Thalamus","Putamen","Pallidum","Caudalanteriorcingulate","Rostralanteriorcingulate",
-  "Posteriorcingulate","Isthmuscingulate","Corpus Callosum Anterior","Corpus Callosum Mid Anterior",
-  "Corpus Callosum Central","Corpus Callosum Mid Posterior","Corpus Callosum Posterior",
-  "Cerebral Spinal Fluid","Lateral Ventricle","Inferior Lateral Ventricle","VentralDC",
-  "Choroid Plexus","3rd Ventricle","4th Ventricle","5th Ventricle","White Matter Hypointensities",
-  "Non White Matter Hypointensities","Optic-Chiasm","Cerebellum White Matter","Cerebellum Cortex",
-  "Brain Stem","BrainSegVol","BrainSegVolNotVent","BrainSegVolNotVentSurf","SubCortGrayVol",
-  "TotalGrayVol","SupraTentorialVol","SupraTentorialVolNotVent","SupraTentorialVolNotVentVox",
-  "MaskVol","BrainSegVol.to.eTIV","MaskVol.to.eTIV","SurfaceHoles"
-    )
+       "Cortex Volume","Cerebral White Matter Volume","Estimated Total IntraCranial Volume",
+       "Frontal Lobe","Temporal Lobe","Parietal Lobe","Occipital Lobe","Limbic Area",
+       "Basal Ganglia","Cingulate","Corpus Callosum","Frontal Pole","Superiorfrontal",
+       "Rostralmiddlefrontal","Caudalmiddlefrontal","Lateralorbitofrontal","Medialorbitofrontal",
+       "Paracentral","Parsopercularis","Parsorbitalis","Parstriangularis","Precentral",
+       "Temporal Pole","Superiortemporal","Middletemporal","Inferiortemporal","Bankssts",
+       "Entorhinal","Fusiform","Transversetemporal","Superiorparietal","Inferiorparietal",
+       "Precuneus","Supramarginal","Postcentral","Cuneus","Lateraloccipital","Lingual",
+       "Pericalcarine","Amygdala","Hippocampus","Parahippocampal","Insula","Accumbens Area",
+       "Caudate","Thalamus","Putamen","Pallidum","Caudalanteriorcingulate","Rostralanteriorcingulate",
+       "Posteriorcingulate","Isthmuscingulate","Corpus Callosum Anterior","Corpus Callosum Mid Anterior",
+       "Corpus Callosum Central","Corpus Callosum Mid Posterior","Corpus Callosum Posterior",
+       "Cerebral Spinal Fluid","Lateral Ventricle","Inferior Lateral Ventricle","VentralDC",
+       "Choroid Plexus","3rd Ventricle","4th Ventricle","5th Ventricle","White Matter Hypointensities",
+       "Non White Matter Hypointensities","Optic-Chiasm","Cerebellum White Matter","Cerebellum Cortex",
+       "Brain Stem","BrainSegVol","BrainSegVolNotVent","BrainSegVolNotVentSurf","SubCortGrayVol",
+       "TotalGrayVol","SupraTentorialVol","SupraTentorialVolNotVent","SupraTentorialVolNotVentVox",
+       "MaskVol","BrainSegVol.to.eTIV","MaskVol.to.eTIV","SurfaceHoles"
+        )
 
      # Combine abbreviations and descriptions into one string
      caption_string <- paste(paste0(abbv_map$abbs2, " = ", descriptions), collapse = ", ")
@@ -1077,7 +1077,7 @@ Compare the subject's brain volumes to normative data and generate a visualizati
      cap_wrapped <- str_wrap(cap, width = 200)
      # Make plot
      ClientData_final2 %>% 
-     ggplot(aes(x = Region_short,y = Volume_z,color = Hemisphere)) + geom_point() + geom_line(aes(group = Hemisphere)) + labs(x="Region",y="Z-Score",color = "Hemisphere") +
+     ggplot(aes(x = Region_short,y = Volume_z,color = Hemisphere)) + geom_point() + geom_line(aes(group = Hemisphere)) +          labs(x="Region",y="ZScore",color = "Hemisphere") +
      geom_rect(aes(xmin=0, xmax=Inf, ymin=-1, ymax=1), color= "light grey", alpha=.002) +
      geom_vline(xintercept = 3.5, color = "dark blue") +
      geom_vline(xintercept = 11.5, color = "dark blue") +
