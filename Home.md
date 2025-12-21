@@ -968,8 +968,8 @@ Compare the subject's brain volumes to normative data and generate a visualizati
 
 
 
-abbv_map <- data.frame(
-  RoiOrder = c("CortexVol","CerebralWhiteMatterVol","EstimatedTotalIntraCranialVol",
+    abbv_map <- data.frame(
+    RoiOrder = c("CortexVol","CerebralWhiteMatterVol","EstimatedTotalIntraCranialVol",
                "Frontal","Temporal","Parietal","Occipital","Limbic","Basal_Ganglia",
                "Cingulate","Corpus_Callosum","frontalpole_volume","superiorfrontal_volume",
                "rostralmiddlefrontal_volume","caudalmiddlefrontal_volume",
@@ -995,7 +995,7 @@ abbv_map <- data.frame(
                "SupraTentorialVolNotVent","SupraTentorialVolNotVentVox","MaskVol",
                "BrainSegVol.to.eTIV","MaskVol.to.eTIV","SurfaceHoles"),
   
-  abbs2 = c("Ctx","CbWm","TICv","FL","TL","PL","OL","LB","BG","CG","CC","FRP","SFG","RMF",
+    abbs2 = c("Ctx","CbWm","TICv","FL","TL","PL","OL","LB","BG","CG","CC","FRP","SFG","RMF",
             "CmF","OrlFG","OrmFG","PrC","PrOp","PrOb","PrSt","PrG","TMP","STG","MTG","IT",
             "BKS","Ent","FuG","TTG","SPL","IP","Pcu","SMG","PoG","Cun","LO","LiG","PrCc",
             "AM","HP","PHG","INS","Acc","CD","TH","PT","Pd","ACgGc","ACgGr","PCgG","IsMC",
@@ -1003,36 +1003,36 @@ abbv_map <- data.frame(
             "4V","5V","Wm.hyp","Nwm.hyp","OC","Crb-wm","Crb","BS","BSv","BSnv","Bsnv.s",
             "SCG","TtG","SpTt","SpTtnv","SpTtnvv","Msk","BSv.eTIV","Msk.eTIV","SH"),
   
-  stringsAsFactors = FALSE
-)
+      stringsAsFactors = FALSE
+       )
 
 
-ClientData_final2 <- ClientData_final %>%
-  left_join(abbv_map, by = c("Region" = "RoiOrder"))
-
-
-
-
-ClientData_final2_missing<-ClientData_final2 %>%
-  filter(is.na(abbs2)) %>%
-  distinct(Region)
+    ClientData_final2 <- ClientData_final %>%
+     left_join(abbv_map, by = c("Region" = "RoiOrder"))
 
 
 
 
-#abbv_map <- data.frame(Region = RoiOrder,Region_short = abbs2)
-
-# Use command "View(abbv_map)" to ensure that all regions have the correct abbreviations
-
-# Add abbreviated labels to data frame 
-ClientData_final2 <- ClientData_final %>% 
-  left_join(abbv_map, by = c("Region" = "RoiOrder")) %>% 
-  rename(Region_short = abbs2) %>%  # Rename the abbreviation column
-  mutate(Region_short = factor(Region_short, levels = abbv_map$abbs2)) 
+     ClientData_final2_missing<-ClientData_final2 %>%
+        filter(is.na(abbs2)) %>%
+        distinct(Region)
 
 
-# Create descriptive names for each abbreviation
-descriptions <- c(
+
+
+     #abbv_map <- data.frame(Region = RoiOrder,Region_short = abbs2)
+
+     # Use command "View(abbv_map)" to ensure that all regions have the correct abbreviations
+
+     # Add abbreviated labels to data frame 
+     ClientData_final2 <- ClientData_final %>% 
+       left_join(abbv_map, by = c("Region" = "RoiOrder")) %>% 
+       rename(Region_short = abbs2) %>%  # Rename the abbreviation column
+       mutate(Region_short = factor(Region_short, levels = abbv_map$abbs2)) 
+
+
+     # Create descriptive names for each abbreviation
+       descriptions <- c(
   "Cortex Volume","Cerebral White Matter Volume","Estimated Total IntraCranial Volume",
   "Frontal Lobe","Temporal Lobe","Parietal Lobe","Occipital Lobe","Limbic Area",
   "Basal Ganglia","Cingulate","Corpus Callosum","Frontal Pole","Superiorfrontal",
@@ -1051,51 +1051,51 @@ descriptions <- c(
   "Brain Stem","BrainSegVol","BrainSegVolNotVent","BrainSegVolNotVentSurf","SubCortGrayVol",
   "TotalGrayVol","SupraTentorialVol","SupraTentorialVolNotVent","SupraTentorialVolNotVentVox",
   "MaskVol","BrainSegVol.to.eTIV","MaskVol.to.eTIV","SurfaceHoles"
-)
+    )
 
-# Combine abbreviations and descriptions into one string
-caption_string <- paste(paste0(abbv_map$abbs2, " = ", descriptions), collapse = ", ")
+     # Combine abbreviations and descriptions into one string
+     caption_string <- paste(paste0(abbv_map$abbs2, " = ", descriptions), collapse = ", ")
 
-# View the caption
-cat(caption_string)
+     # View the caption
+     cat(caption_string)
 
-caption_string <- paste(paste0(abbv_map$abbs2, " = ", descriptions), collapse = ", ")
+     caption_string <- paste(paste0(abbv_map$abbs2, " = ", descriptions), collapse = ", ")
 
-# Combine with your introductory text
-cap <- paste(
-  "Results are expressed as Z-scores relative to a comparison group of healthy males ages 30 years or older.", 
-  caption_string
-)
-
-
+     # Combine with your introductory text
+     cap <- paste(
+       "Results are expressed as Z-scores relative to a comparison group of healthy males ages 30 years or older.", 
+      caption_string
+     )
 
 
 
 
 
 
-cap_wrapped <- str_wrap(cap, width = 200)
-# Make plot
-ClientData_final2 %>% 
-  ggplot(aes(x = Region_short,y = Volume_z,color = Hemisphere)) + geom_point() + geom_line(aes(group = Hemisphere)) + labs(x="Region",y="Z-Score",color = "Hemisphere") +
-  geom_rect(aes(xmin=0, xmax=Inf, ymin=-1, ymax=1), color= "light grey", alpha=.002) +
-  geom_vline(xintercept = 3.5, color = "dark blue") +
-  geom_vline(xintercept = 11.5, color = "dark blue") +
-  geom_vline(xintercept = 22.5, color = "dark blue") +
-  geom_vline(xintercept = 30.5, color = "dark blue") +
-  geom_vline(xintercept = 35.5, color = "dark blue") +
-  geom_vline(xintercept = 39.5, color = "dark blue") +
-  geom_vline(xintercept = 44.5, color = "dark blue") +
-  geom_vline(xintercept = 48.5, color = "dark blue") +
-  geom_vline(xintercept = 52.5, color = "dark blue") +
-  geom_vline(xintercept = 57.5, color = "dark blue") +
-  geom_vline(xintercept = 67.5, color = "dark blue") +
-  geom_vline(xintercept = 71.5, color = "dark blue") +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 60, hjust = 1)) +
-  labs(title = NULL, subtitle = "MRI Volumetric Values", caption = cap_wrapped) + 
-  theme(plot.margin=unit(c(1,2,1.5,1.2),"cm"), plot.caption = element_text(hjust = 0)) +
-  scale_y_continuous(breaks=seq(-3,8,1))
+
+
+     cap_wrapped <- str_wrap(cap, width = 200)
+     # Make plot
+     ClientData_final2 %>% 
+     ggplot(aes(x = Region_short,y = Volume_z,color = Hemisphere)) + geom_point() + geom_line(aes(group = Hemisphere)) + labs(x="Region",y="Z-Score",color = "Hemisphere") +
+     geom_rect(aes(xmin=0, xmax=Inf, ymin=-1, ymax=1), color= "light grey", alpha=.002) +
+     geom_vline(xintercept = 3.5, color = "dark blue") +
+     geom_vline(xintercept = 11.5, color = "dark blue") +
+     geom_vline(xintercept = 22.5, color = "dark blue") +
+     geom_vline(xintercept = 30.5, color = "dark blue") +
+     geom_vline(xintercept = 35.5, color = "dark blue") +
+     geom_vline(xintercept = 39.5, color = "dark blue") +
+     geom_vline(xintercept = 44.5, color = "dark blue") +
+     geom_vline(xintercept = 48.5, color = "dark blue") +
+     geom_vline(xintercept = 52.5, color = "dark blue") +
+     geom_vline(xintercept = 57.5, color = "dark blue") +
+     geom_vline(xintercept = 67.5, color = "dark blue") +
+     geom_vline(xintercept = 71.5, color = "dark blue") +
+     theme_minimal() +
+     theme(axis.text.x = element_text(angle = 60, hjust = 1)) +
+     labs(title = NULL, subtitle = "MRI Volumetric Values", caption = cap_wrapped) + 
+     theme(plot.margin=unit(c(1,2,1.5,1.2),"cm"), plot.caption = element_text(hjust = 0)) +
+     scale_y_continuous(breaks=seq(-3,8,1))
 
 
     # Save the plot
