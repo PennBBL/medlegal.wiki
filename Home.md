@@ -132,7 +132,7 @@ Make a new folder for this specific subject's analysis data
 
 **Actions:**
 
-1.  Type the following command and press Enter: `bash    mkdir SubjectName` - Replace `SubjectName` with the same naming convention used in Step 2 - **Example:** `mkdir Subject_JDoe_20241216` or `mkdir Case_2024_045`
+1.  Type the following command and press Enter: `mkdir SubjectName` - Replace `SubjectName` with the same naming convention used in Step 2 - **Example:** `mkdir Subject_JDoe_20241216` or `mkdir Case_2024_045`
 
 2.  Verify the folder was created:
 
