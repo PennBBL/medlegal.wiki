@@ -416,7 +416,6 @@ Incomplete brain coverage (check dimensions) - Missing critical parameters (TI, 
 
 ⚠ **If uncertain about any parameters or if red flags are present, confirm results with an expert (Kosha/Ruben) before proceeding.**
 
-**Note:** Acceptable parameter ranges may vary based on scanner, protocol, and analysis requirements. Consult with your imaging physicist or PI if values are questionable.
 
 ------------------------------------------------------------------------
 
