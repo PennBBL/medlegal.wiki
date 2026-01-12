@@ -12,8 +12,7 @@ This document provides step-by-step instructions for performing volumetric analy
 ## Prerequisites
 
 -   Access to MRI/PET imaging data
--   Required software (to be specified)
--   Computing system with adequate processing power
+-   Access to bblsub server (contact your supervisor or Andrew Zitelli)
 
 ------------------------------------------------------------------------
 
