@@ -257,7 +257,8 @@ Execute an automated script that converts DICOM files to NIfTI format and genera
     # Convert DICOMs recursively
     # ------------------------------
     echo "Converting DICOMs to NIfTI..."
-    dcm2niix -z y -b y -f %p_%s -o "$ANAT_DIR" "$DICOM_DIR"
+    dcm2niix -z y -b y -i y -r y -f %p_%s -o "$ANAT_DIR" "$DICOM_DIR"
+
 
     # ------------------------------
     # QA header files
